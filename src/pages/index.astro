@@ -1,0 +1,11 @@
+---
+const sections = ['recent', 'research', 'building', 'about'];
+---
+<!doctype html>
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Sihang Yu</title></head>
+  <body>
+    <nav>{sections.map((s) => <a href={`#${s}`}>{s}</a>)}</nav>
+    <main><h1>Sihang Yu</h1>{sections.map((s) => <section id={s}><h2>{s}</h2></section>)}</main>
+  </body>
+</html>
