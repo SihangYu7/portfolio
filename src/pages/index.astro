@@ -75,6 +75,11 @@ const updated = now.toLocaleDateString('en-GB', { month: 'long', year: 'numeric'
             <p class="venue">{r.venue}</p>
             <h3>{r.href ? <a href={r.href}>{r.title}</a> : r.title}</h3>
             <p class="desc">{r.description}</p>
+            {r.stats && (
+              <dl class="stats">
+                {r.stats.map((x) => <div><dt>{x.label}</dt><dd>{x.value}</dd></div>)}
+              </dl>
+            )}
             <p class="tags">{r.tags.join(', ')}</p>
             <Links links={r.links} of={r.title} />
           </article>
@@ -99,9 +104,14 @@ const updated = now.toLocaleDateString('en-GB', { month: 'long', year: 'numeric'
         <h2 id="about-title">{about.words.map((w) => <span>{w} </span>)}</h2>
         <div>
           <p class="statement">{about.text}</p>
-          <dl class="skills">
-            {about.skills.map((s) => <div><dt>{s.label}</dt><dd>{s.items.join(', ')}</dd></div>)}
-          </dl>
+          {[['Education', about.education], ['Skills', about.skills]].map(([title, rows]) => (
+            <>
+              <h3>{title}</h3>
+              <dl class="facts">
+                {rows.map((r) => <div><dt>{r.label}</dt><dd>{r.text}</dd></div>)}
+              </dl>
+            </>
+          ))}
           {about.interests.length > 0 && (
             <ul class="interests">{about.interests.map((i) => <li>{i}</li>)}</ul>
           )}
