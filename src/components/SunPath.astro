@@ -1,0 +1,35 @@
+---
+import { sunState, WIDTH, HEIGHT, HORIZON } from '../lib/sun.js';
+const s = sunState(Date.now());
+---
+<figure class="sun" data-up={String(s.up)}>
+  <div class="sun-plot" aria-hidden="true">
+    <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none">
+      <defs>
+        <clipPath id="day"><rect width={WIDTH} height={HORIZON} /></clipPath>
+        <clipPath id="night"><rect y={HORIZON} width={WIDTH} height={HORIZON} /></clipPath>
+      </defs>
+      <path class="night" d={s.path} clip-path="url(#night)" />
+      <path class="day" d={s.path} clip-path="url(#day)" />
+      <line class="horizon" x1="0" x2={WIDTH} y1={HORIZON} y2={HORIZON} />
+    </svg>
+    <span class="sun-dot" style={`left:${s.x}%;top:${s.y}%`}></span>
+  </div>
+  <figcaption>{s.label}</figcaption>
+</figure>
+
+<script>
+  import { sunState } from '../lib/sun.js';
+  const root = document.querySelector<HTMLElement>('.sun')!;
+  const dot = root.querySelector<HTMLElement>('.sun-dot')!;
+  const update = () => {
+    const s = sunState(Date.now());
+    root.dataset.up = String(s.up);
+    root.querySelectorAll('path').forEach((p) => p.setAttribute('d', s.path));
+    dot.style.left = `${s.x}%`;
+    dot.style.top = `${s.y}%`;
+    root.querySelector('figcaption')!.textContent = s.label;
+  };
+  update();
+  setInterval(update, 60000);
+</script>

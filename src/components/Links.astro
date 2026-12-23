@@ -1,0 +1,8 @@
+---
+const { links, of } = Astro.props;
+---
+{links.length > 0 && (
+  <ul class="links">
+    {links.map((l) => <li><a href={l.href} aria-label={of ? `${l.label}: ${of}` : undefined}>{l.label}</a></li>)}
+  </ul>
+)}

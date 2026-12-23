@@ -1,0 +1,7 @@
+---
+const { id, title } = Astro.props;
+---
+<section id={id} class="section" aria-labelledby={`${id}-title`}>
+  <h2 class="label" id={`${id}-title`}>{title}</h2>
+  <div class="section-body"><slot /></div>
+</section>
